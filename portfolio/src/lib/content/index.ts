@@ -5,7 +5,7 @@
  */
 import { cache } from "react";
 import { experience as staticExperience } from "@/content/experience";
-import { legalPages } from "@/content/legal";
+import { legalPages, projectPrivacyPolicies } from "@/content/legal";
 import {
   commissionFaqs as staticFaqs,
   commissionProcess as staticProcess,
@@ -28,6 +28,7 @@ import type {
   FaqItem,
   LegalPage,
   ProcessStep,
+  ProjectLink,
   Project,
   Service,
   SiteContent,
@@ -150,4 +151,8 @@ export async function getLegalPageBySlug(slug: string): Promise<LegalPage | unde
 
 export async function getLegalSlugs(): Promise<string[]> {
   return legalPages.map((p) => p.slug);
+}
+
+export function getProjectPrivacyPolicy(slug: string): ProjectLink | undefined {
+  return projectPrivacyPolicies[slug];
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLegalPageBySlug, getLegalSlugs } from "@/lib/content";
 
@@ -15,8 +16,30 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!page) return { title: "Legal" };
   return {
     title: page.title,
-    description: `${page.title} for James Raphael Ibay.`,
+    description: page.description ?? `${page.title} for James Raphael Ibay.`,
   };
+}
+
+const linkClass = "text-accent hover:text-accent-hover";
+
+function LegalLink({ href, label }: { href: string; label: string }) {
+  if (href.startsWith("/")) {
+    return (
+      <Link href={href} className={linkClass}>
+        {label}
+      </Link>
+    );
+  }
+  const external = href.startsWith("http");
+  return (
+    <a
+      href={href}
+      className={linkClass}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+    >
+      {label}
+    </a>
+  );
 }
 
 export default async function LegalPage({ params }: Props) {
@@ -39,6 +62,22 @@ export default async function LegalPage({ params }: Props) {
             <p className="text-sm leading-relaxed text-foreground-muted">
               {section.body}
             </p>
+            {section.items && section.items.length > 0 ? (
+              <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground-muted marker:text-foreground-subtle">
+                {section.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            ) : null}
+            {section.links && section.links.length > 0 ? (
+              <ul className="space-y-2 text-sm">
+                {section.links.map((link) => (
+                  <li key={link.href}>
+                    <LegalLink href={link.href} label={link.label} />
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </section>
         ))}
       </div>

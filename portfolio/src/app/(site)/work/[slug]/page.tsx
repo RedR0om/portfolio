@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { RevealImage } from "@/components/motion/reveal-image";
 import { Button } from "@/components/ui/button";
-import { getProjectBySlug } from "@/lib/content";
+import { getProjectBySlug, getProjectPrivacyPolicy } from "@/lib/content";
 import { isVideoUrl } from "@/lib/utils";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -24,6 +24,7 @@ export default async function ProjectDetailPage({ params }: Props) {
   const project = await getProjectBySlug(slug);
   if (!project) notFound();
 
+  const privacyPolicy = getProjectPrivacyPolicy(project.slug);
   const galleryVideos = project.images.filter(isVideoUrl);
   const galleryImages = project.images.filter((src) => !isVideoUrl(src));
 
@@ -97,6 +98,22 @@ export default async function ProjectDetailPage({ params }: Props) {
                   </Link>
                 </Button>
               ))}
+            </div>
+          ) : null}
+
+          {privacyPolicy ? (
+            <div>
+              <h2 className="text-xs uppercase tracking-[0.16em] text-foreground-subtle">
+                Privacy
+              </h2>
+              <p className="mt-3 text-sm">
+                <Link
+                  href={privacyPolicy.href}
+                  className="text-accent hover:text-accent-hover"
+                >
+                  {privacyPolicy.label}
+                </Link>
+              </p>
             </div>
           ) : null}
         </aside>

@@ -56,11 +56,22 @@ export type FaqItem = {
   answer: string;
 };
 
+export type LegalSection = {
+  heading: string;
+  body: string;
+  /** Optional bullet points rendered after the body. */
+  items?: string[];
+  /** Optional links rendered after the body/items (internal paths or URLs). */
+  links?: ProjectLink[];
+};
+
 export type LegalPage = {
   slug: string;
   title: string;
   updatedAt: string;
-  sections: { heading: string; body: string }[];
+  /** Meta description; defaults to "<title> for <site owner>." */
+  description?: string;
+  sections: LegalSection[];
 };
 
 export type SiteContent = {
