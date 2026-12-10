@@ -131,6 +131,31 @@ If save fails with “Database is not configured”: `DATABASE_URL` missing on t
 
 ---
 
+## Pabili Po! account deletion (Google Play)
+
+Public URL for Play Console **Account deletion URL**:
+
+`https://imauguste.com/legal/pabili-po-delete-account`
+
+Related privacy policy: `https://imauguste.com/legal/pabili-po-privacy`
+
+After deploying code that adds the `AccountDeletionRequest` Prisma model, run against production Neon:
+
+```bash
+cd portfolio
+npm run db:push
+```
+
+Do **not** re-seed unless you intend to overwrite CMS content. No new environment variables are required beyond existing Resend + database settings. Deletion form submissions:
+
+1. Store a row in Neon (status starts as `Pending`) when `DATABASE_URL` is set.
+2. Email `CONTACT_TO_EMAIL` via Resend when configured.
+3. Appear in Tagapangasiwa → **Deletions** for status updates.
+
+The website never deletes Supabase Auth or leaderboard data by itself. Ownership must be verified before manual (or future game-backed) deletion.
+
+---
+
 ## 7. If something breaks
 
 - **Build fails on Prisma:** ensure `postinstall` / `prisma generate` runs; `DATABASE_URL` is not required at generate time, but the schema must be present.

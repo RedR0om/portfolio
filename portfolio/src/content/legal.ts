@@ -35,9 +35,13 @@ export const legalPages: LegalPage[] = [
     sections: [
       {
         heading: "Scope",
-        body: "This policy covers this website. My games can have their own privacy policies, which explain what happens when you play them. Pabili Po! uses online leaderboards and, on Android, optional rewarded ads, so it has a separate policy.",
+        body: "This policy covers this website. My games can have their own privacy policies, which explain what happens when you play them. Pabili Po! uses online leaderboards and, on Android, optional rewarded ads, so it has a separate policy and account deletion page.",
         links: [
           { label: "Pabili Po! Privacy Policy", href: "/legal/pabili-po-privacy" },
+          {
+            label: "Pabili Po! Account & Data Deletion",
+            href: "/legal/pabili-po-delete-account",
+          },
         ],
       },
       {
@@ -61,7 +65,7 @@ export const legalPages: LegalPage[] = [
   {
     slug: "pabili-po-privacy",
     title: "Pabili Po! Privacy Policy",
-    updatedAt: "2026-12-09",
+    updatedAt: "2026-12-10",
     description:
       "How Pabili Po! handles leaderboard usernames and scores, on-device saves, and optional Google AdMob rewarded ads on Android.",
     sections: [
@@ -178,9 +182,13 @@ export const legalPages: LegalPage[] = [
           "On Android, you can reset or delete your advertising ID in your device's settings.",
           "You can change your username from the leaderboard screen.",
           "You can remove local data by clearing the game's app data, uninstalling it, or clearing the browser's site data.",
-          "To request deletion of your leaderboard username and scores, email me with your username and the platform you play on. Because there is no email login, I will ask you to show that the username is yours, for example with a screenshot of your in-game Leaderboards screen showing it, before I delete it.",
+          "To request deletion of your anonymous leaderboard account, username, and scores, use the Account & Data Deletion page or email me with your username and the platform you play on. Submitting a username alone does not prove ownership. Because there is no email login, I will ask you to show that the account is yours (for example with a screenshot of your in-game Leaderboards screen) before I delete it. Automatic in-game deletion is not available yet.",
         ],
         links: [
+          {
+            label: "Pabili Po! Account & Data Deletion",
+            href: "/legal/pabili-po-delete-account",
+          },
           { label: "contact@imauguste.com", href: "mailto:contact@imauguste.com" },
         ],
       },
@@ -194,8 +202,12 @@ export const legalPages: LegalPage[] = [
       },
       {
         heading: "Contact",
-        body: "For privacy questions or deletion requests about Pabili Po!, email contact@imauguste.com.",
+        body: "For privacy questions or deletion requests about Pabili Po!, use the Account & Data Deletion page or email contact@imauguste.com.",
         links: [
+          {
+            label: "Pabili Po! Account & Data Deletion",
+            href: "/legal/pabili-po-delete-account",
+          },
           { label: "contact@imauguste.com", href: "mailto:contact@imauguste.com" },
         ],
       },

@@ -3,7 +3,7 @@ import { getLegalSlugs, getProjectSlugs } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
 
-const base = "https://jamesraphaelibay.com";
+const base = "https://imauguste.com";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes = [
@@ -29,12 +29,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }));
 
   const legalSlugs = await getLegalSlugs();
-  const legal = legalSlugs.map((slug) => ({
-    url: `${base}/legal/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: "yearly" as const,
-    priority: 0.3,
-  }));
+  const legal = [
+    ...legalSlugs.map((slug) => ({
+      url: `${base}/legal/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: "yearly" as const,
+      priority: 0.3,
+    })),
+    {
+      url: `${base}/legal/pabili-po-delete-account`,
+      lastModified: new Date(),
+      changeFrequency: "yearly" as const,
+      priority: 0.4,
+    },
+  ];
 
   return [...staticRoutes, ...work, ...legal];
 }

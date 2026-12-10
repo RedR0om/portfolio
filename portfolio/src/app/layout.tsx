@@ -21,7 +21,7 @@ const body = Geist({
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite();
   return {
-    metadataBase: new URL("https://jamesraphaelibay.com"),
+    metadataBase: new URL("https://imauguste.com"),
     title: {
       default: `${site.screenName} · ${site.brandName} — Games & Software`,
       template: `%s · ${site.screenName}`,

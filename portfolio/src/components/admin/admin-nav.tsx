@@ -13,6 +13,7 @@ const links = [
   { href: "/tagapangasiwa/services", label: "Services" },
   { href: "/tagapangasiwa/experience", label: "Experience" },
   { href: "/tagapangasiwa/commissions", label: "Commissions" },
+  { href: "/tagapangasiwa/deletions", label: "Deletions" },
   { href: "/tagapangasiwa/media", label: "Media" },
 ];
 

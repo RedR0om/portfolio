@@ -89,3 +89,20 @@ model WorkingWithMeStep {
   sortOrder   Int      @default(0)
   updatedAt   DateTime @updatedAt
 }
+
+/// Pabili Po! account deletion requests from the public web form.
+/// Submitting a request never deletes Supabase data by itself.
+model AccountDeletionRequest {
+  id                 String   @id @default(cuid())
+  game               String   @default("pabili-po")
+  username           String?
+  accountId          String?
+  contactEmail       String?
+  additionalInfo     String?
+  /// Optional future one-time code from an authenticated in-game session.
+  verificationCode   String?
+  status             String   @default("Pending")
+  adminNotes         String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}

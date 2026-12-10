@@ -86,6 +86,11 @@ export default async function AdminHomePage() {
             </Link>
           </li>
           <li>
+            <Link className="text-accent hover:text-accent-hover" href="/tagapangasiwa/deletions">
+              Pabili Po! deletion requests
+            </Link>
+          </li>
+          <li>
             <Link className="text-accent hover:text-accent-hover" href="/tagapangasiwa/media">
               Media library
             </Link>

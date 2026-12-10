@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://jamesraphaelibay.com/sitemap.xml",
+    sitemap: "https://imauguste.com/sitemap.xml",
   };
 }
